@@ -41,7 +41,7 @@ imputer = KNNImputer(n_neighbors=40,weights='distance')
 
 batch_size = 32
 learning_rate = 0.0003
-n_epochs = 500
+n_epochs = 200
 
 z_train_lim_etg_spec = 0.2
 z_train_lim_etg_morph = 0.1
@@ -140,7 +140,7 @@ for feature_set in range(1,13):
         plt.show()
         
         latent_vars = pd.DataFrame(data=encoded_data.detach().numpy(),columns=[f'var{i}'for i in range(n_latent)])      
-        latent_vars.to_csv(f'latent/latent_vars/latent_{feature_set}_n={n_latent}.csv',index=False)
+        latent_vars.to_csv(f'latent/latent_data/latent_{feature_set}_n={n_latent}.csv',index=False)
         
         sb.pairplot(
           latent_vars, corner=True, 
@@ -148,5 +148,5 @@ for feature_set in range(1,13):
           diag_kind="hist",
           diag_kws=dict(multiple="stack", edgecolor='none'),
         )
-        plt.savefig(f'latent/latent_plots/latent_{feature_set}_n={n_latent}.png',dpi=300)
+        plt.savefig(f'latent/latent_plots/full/latent_{feature_set}_n={n_latent}.png',dpi=300)
         plt.show()

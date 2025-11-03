@@ -10,4 +10,4 @@ gz2_filename_mapping.csv
 gz2_hart16.fits
 master_100K.fits
 
-ml_images.py
+ml_images_simclr.py
