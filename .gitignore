@@ -1,4 +1,4 @@
 OLD/
 data/
 out_data/
-__pycache__/
+*.pyc
